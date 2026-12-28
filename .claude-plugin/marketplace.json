@@ -1,0 +1,31 @@
+{
+  "name": "kugamon-address-marketplace",
+  "owner": {
+    "name": "Kugamon"
+  },
+  "plugins": [
+    {
+      "name": "kugamon-account-contact-sync",
+      "source": "./plugins/kugamon-account-contact-sync",
+      "description": "Keep Account and Contact addresses, phone and fax in step in Salesforce orgs running the free Kugamon Account & Contact Sync app: set it up, switch each sync on or off, fill blank addresses on existing records, mass-update one Account's Contacts, find Contacts that no longer match, and explain why an address did or didn't change.",
+      "version": "0.2.0",
+      "author": {
+        "name": "Kugamon"
+      },
+      "homepage": "https://github.com/kugamon/address-skills",
+      "license": "MIT",
+      "keywords": [
+        "kugamon",
+        "account-contact-sync",
+        "kugadd",
+        "salesforce",
+        "address-sync",
+        "contact-address",
+        "data-quality",
+        "mcp",
+        "claude-desktop",
+        "cowork"
+      ]
+    }
+  ]
+}
