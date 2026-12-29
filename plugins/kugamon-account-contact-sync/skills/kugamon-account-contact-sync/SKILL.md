@@ -1,7 +1,7 @@
 ---
 name: kugamon-account-contact-sync
 description: Work with Kugamon Account & Contact Sync, the free Salesforce app (namespace kugadd) that keeps Account and Contact addresses, phone and fax in step. Set it up, switch each sync on or off for the org or for one record, fill blank addresses on existing records, mass-update one Account's Contacts, find Contacts that no longer match their Account, and explain why an address did or didn't change. Use when users ask about "Account Contact Sync", "address sync", "the Kugamon address app", "kugadd", the "Contact Address Manager" button, the Account/Contact Sync Configuration page, "Disable Account to Contact Sync", "why didn't the shipping address copy", "why did this Contact's mailing address change", "the phone isn't copying to the Contact", or before a data load or mass update that touches addresses in an org with this app installed.
-version: '0.2.0'
+version: '0.2.1'
 status: Beta
 ---
 
@@ -74,9 +74,10 @@ FROM InstalledSubscriberPackage
 |---|---|
 | `kugadd` 4.0+ | The Configuration page and the Contact Address Manager as described here: five setup steps, a choice of columns, filters, CSV export |
 | `kugadd` 4.2+ | A filter on one column looks only in that column; Clear Filter loads the whole list again; sorting works when a field is encrypted with Shield Platform Encryption |
-| `kugadd` 4.3+ | Installs in an org that already encrypts names with Shield Platform Encryption. The newest version |
+| `kugadd` 4.3+ | Installs in an org that already encrypts names with Shield Platform Encryption |
+| `kugadd` 4.4+ | Contacts also follow an Account with more than 20 Contacts that background Apex code changed. Start Sync Process also fills addresses that have only a Country. In the Contact Address Manager a filter finds up to 2,000 Contacts instead of one page of them, a failed filter shows an error, notices appear for more than 2,000 Contacts, for a Person Account and when no Account is selected, and the page opens for an Account with an apostrophe in its name. The newest version |
 
-An org on an older version syncs addresses too, but its two pages look different. Suggest an upgrade before explaining a page that doesn't match.
+This skill describes the newest version. "An older version" in the reference files means one from before the change in this table. An org on an older version syncs addresses too. Suggest an upgrade before explaining a page that doesn't match.
 
 ---
 
@@ -133,7 +134,7 @@ For one record, check its opt-out field instead.
 2. **A few records:** save them. Updating a Contact, even with no change, fills its blank addresses from its Account. Updating an Account fills a blank Shipping Address.
 3. **A whole org:** an admin presses **Start Sync Process** in step 1 of the Configuration page. It only fills blanks and never replaces an address.
 4. **In a large org, run it at a quiet time.** It works through one record at a time, so it can take hours, and every record uses one of the org's [daily asynchronous Apex runs](https://developer.salesforce.com/docs/atlas.en-us.salesforce_app_limits_cheatsheet.meta/salesforce_app_limits_cheatsheet/salesforce_app_limits_platform_apexgov.htm), which other apps share. With hundreds of thousands of blank records, do step 2 in batches instead.
-5. Count again. Records with only a Country filled in are left over: save them as in step 2.
+5. Count again. What is left over has an Account without an address, or couldn't be saved. An older version also leaves records with only a Country: save those as in step 2.
 
 ## Workflow 4: Update One Account's Contacts Together
 
@@ -153,9 +154,9 @@ Read the Account, the Contact and the settings together (`references/queries.md`
 
 1. Is the sync **off** for the org, or is the Contact or Account **opted out**?
 2. Does the Contact have an address **of its own**? All five parts must equal the Account's old address, Country included. Upper and lower case don't matter.
-3. Did the Account change more than **20 Contacts** in that save? They are updated in the background, usually within minutes.
+3. Did the Account change more than **20 Contacts** in that save? They are updated in the background, usually within minutes. In an older version they were left behind when background Apex code changed the Account.
 4. Is it **phone or fax**? Those are off after install, and are never copied for Person Accounts.
-5. Could the save have **failed**? A Contact that breaks a validation rule or lacks a required field is skipped, without a message. Update the Contact yourself to see the error.
+5. Could the save have **failed**? A Contact that breaks a validation rule or lacks a required field is skipped, without a message. Update the Contact yourself to see the error. Once skipped, it no longer matches the Account, so it doesn't follow until Workflow 7.
 6. Could the user who saved the Account **see and edit** the Contact? If not, it isn't updated.
 7. Did somebody use the **Contact Address Manager**? It overwrites. Read the Contact's Last Modified By and date, and its field history if the org tracks it.
 
@@ -174,7 +175,7 @@ A Contact **moved to another Account** keeps its old address until you do this.
 - **Loading Accounts:** every changed Billing or Shipping Address can change the Shipping Address and the Contacts. If that isn't wanted, ask an admin to switch the syncs off for the load, and back on afterwards.
 - **Loading Contacts without addresses:** they are filled from their Account. If blanks must stay blank, load them with *Disable Account to Contact Sync* checked.
 - **Loading Contacts with addresses:** those are kept. Load all five parts, Country included, or a Contact meant to follow its Account won't.
-- **Accounts with many Contacts:** check them after the load. An Account changed by a background job, with more than 20 Contacts, may not pass the change on. Save the Account again by hand, or update the Contacts.
+- **Accounts with many Contacts:** check the Contacts after the load (Workflow 6). With more than 20 they change in the background. A Contact that was left behind no longer matches the Account, so changing the Account again doesn't reach it: update the Contact (Workflow 4 or 7).
 
 ---
 
@@ -188,6 +189,6 @@ A Contact **moved to another Account** keeps its old address until you do this.
 | A cleared address comes back | Blank means "fill me". Opt the Contact out |
 | A Contact's own address is gone | Somebody used the Contact Address Manager on it |
 | Some Contacts updated, others not | More than 20 Contacts (still running), or a validation rule stopped the rest |
-| Start Sync Process left some blank | Records with only a Country aren't picked up. Save them |
+| Start Sync Process left some blank | Their Account has no address, or they couldn't be saved. An older version also passes over records with only a Country |
 
 More, with fixes: `references/troubleshooting.md`.

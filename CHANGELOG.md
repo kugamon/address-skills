@@ -2,6 +2,23 @@
 
 All notable changes to the skills in this repository. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] — 2026-12-29
+
+Brings `kugamon-account-contact-sync` up to the newest version of the app.
+
+### Changed
+
+- The package versions table has the new version. The skill describes that version, and says where an older one differs.
+- Contacts follow an Account that background Apex code changed, also when there are more than 20 of them.
+- Start Sync Process fills records that have only a Country.
+- The Contact Address Manager: a filter finds up to 2,000 Contacts, and the page explains a failed filter, more than 2,000 Contacts, a Person Account and a missing Account.
+
+### Fixed
+
+- A Contact that was left behind doesn't follow when the Account is changed again, because it no longer matches. The skill now says to update the Contact.
+- A Contact with only a Country takes the Account's address even when that is empty, so its Country is cleared.
+- The background work query also shows the app's queued jobs.
+
 ## [0.2.0] — 2026-12-28
 
 First public release of the `kugamon-account-contact-sync` plugin (beta), with one skill, for Salesforce orgs running Kugamon Account & Contact Sync (namespace `kugadd`).

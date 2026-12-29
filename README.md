@@ -6,7 +6,7 @@ A Claude Desktop / Cowork **plugin marketplace** that ships a single plugin (`ku
 
 This repo **does not install the app or an MCP server**. It assumes you already have a Salesforce MCP server connected to an org with the app installed. The plugin's job is to teach Claude what the app copies, when, and what it leaves alone, so it can set it up, fix addresses and explain them.
 
-The plugin is in **beta** (version 0.2.0).
+The plugin is in **beta** (version 0.2.1).
 
 ## Why this plugin
 

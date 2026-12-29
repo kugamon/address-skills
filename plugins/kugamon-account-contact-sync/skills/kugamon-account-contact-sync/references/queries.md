@@ -78,7 +78,7 @@ WHERE kugadd__DisableBillingShippingAddressSync__c = false
 ```
 
 ```sql
--- Records Start Sync Process passes over: only a Country is filled in
+-- Contacts with only a Country (an older version's Start Sync Process passes over them)
 SELECT Id, Name, MailingCountry FROM Contact
 WHERE AccountId != null AND kugadd__DisableAccountToContactSync__c = false AND MailingCountry != null
   AND MailingStreet = null AND MailingCity = null AND MailingState = null AND MailingPostalCode = null
@@ -116,6 +116,6 @@ GROUP BY AccountId, Account.Name HAVING COUNT(Id) > 20 ORDER BY COUNT(Id) DESC L
 -- The app's background jobs, newest first (needs permission to view setup)
 SELECT Id, Status, JobItemsProcessed, TotalJobItems, NumberOfErrors, CreatedDate, CompletedDate, ExtendedStatus
 FROM AsyncApexJob
-WHERE JobType = 'BatchApex' AND ApexClass.NamespacePrefix = 'kugadd'
+WHERE JobType IN ('BatchApex', 'Queueable') AND ApexClass.NamespacePrefix = 'kugadd'
 ORDER BY CreatedDate DESC LIMIT 20
 ```

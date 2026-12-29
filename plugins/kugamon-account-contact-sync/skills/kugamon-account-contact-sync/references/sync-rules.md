@@ -30,7 +30,7 @@ New, updated or undeleted. Only blank fields are filled, from the Account as it 
 | New Contact with its own Mailing Address | Mailing stays, a blank Other is filled |
 | The whole Mailing Address is cleared | It is filled again in the same save |
 | Only the Street is cleared | It stays cleared, because the address isn't blank |
-| Only a Country is filled in | The address is filled, and the Country is **replaced** by the Account's |
+| Only a Country is filled in | The address is filled, and the Country is **replaced** by the Account's. If the Account has no address, the Country is cleared |
 | A Contact without an Account is linked to one | Its blank addresses are filled |
 | A Contact moves to another Account | Its address stays: it isn't blank |
 | *Disable Account to Contact Sync* is checked | Nothing is filled |
@@ -49,16 +49,18 @@ Only when its Billing Address, Shipping Address, Phone or Fax changes.
 | The Account's Billing Address is cleared | Contacts that had the old address are cleared too |
 | Phone changes, phone sync is on | Contacts with the old number or none get the new one. A different number stays |
 
-**Up to 20 Contacts** change in the same save. **With more than 20**, counted over all the Accounts in that save, they all change shortly afterwards, in the background.
+**Up to 20 Contacts** change in the same save. **With more than 20**, counted over all the Accounts in that save, they all change shortly afterwards, in the background. That is also true when background Apex code changes the Account; an older version left those Contacts as they were.
+
+A Contact that was left behind, or couldn't be saved, no longer matches the Account, so later changes to the Account don't reach it. Update it once, and it follows again.
 
 ## Start Sync Process
 
 On the Configuration page. It goes once through:
 
-- Accounts with a Billing Address whose Shipping Address is completely empty,
-- Contacts whose Mailing or Other Address is completely empty.
+- Accounts with a Billing Address whose Shipping Address is blank,
+- Contacts whose Mailing or Other Address is blank.
 
-Here a Country alone does **not** count as empty, so such records are passed over. It only fills blanks. It doesn't look for Contacts that lack only a phone or fax.
+A Country alone counts as blank, and such a record is filled when there is an address to copy. An older version passes over it. It only fills blanks. It doesn't look for Contacts that lack only a phone or fax.
 
 ## Contact Address Manager
 

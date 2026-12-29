@@ -38,9 +38,10 @@ Opened with its button on an Account. It works on that Account's Contacts only.
 
 Also on the page:
 
-- **Filter** searches all fields or one of the visible columns. It shows only the first page of matches, up to the number set in *Records per page*: raise that, or narrow the search, if one is missing.
+- **Filter** searches all fields or one of the visible columns, and finds up to 2,000 Contacts. An older version shows only the first page of matches, up to the number set in *Records per page*.
 - **Columns** shows, hides and reorders columns. The choice is saved **for everyone in the org**.
 - **Export CSV** saves the list with the visible columns, for Accounts with up to 2,000 Contacts. Use it to keep the old addresses before an update.
-- An Account with more than 2,000 Contacts shows the first 2,000. Filter to reach the others.
+- An Account with more than 2,000 Contacts shows the first 2,000, and says so above the list. Filter to reach the others.
+- Opened without an Account, it says that no Account is selected and does nothing. For a Person Account it says that the sync does this work by itself.
 
 **In an org that uses Shield Platform Encryption,** filtering on an encrypted field can fail, because Salesforce doesn't allow that kind of search on encrypted fields. Sorting on one falls back to the date the Contact was created.
